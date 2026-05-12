@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Midterm Task</title>
+</head>
+
+<body>
+
+<h2>Task 1: If and If...Else</h2>
+
+<label>Enter your Birthday:</label>
+<input type="date" id="birthday">
+<button onclick="checkAge()">OK</button>
+
+<script>
+function checkAge() {
+    let birthday = document.getElementById("birthday").value;
+
+    if (birthday === "") {
+        return;
+    }
+
+    let birthDate = new Date(birthday);
+    let today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age >= 25) {
+        alert("User is 25 years old and above.");
+    } else {
+        alert("User is below 25 years old.");
+    }
+
+    let number = 50;
+    if (number < 100) {
+        alert("The number entered is less than 100.");
+    }
+}
+</script>
+
+<h2>Task 2: Loops</h2>
+
+<!-- A. Numbers 0 to 30 (Webpage) -->
+<h3>A: Numbers 0 to 30 (Webpage)</h3>
+<button onclick="runLoopA()">Run</button>
+<div id="output-a"></div>
+
+<!-- B. Even Numbers 0 to 40 (Console) -->
+<h3>B: Even Numbers 0 to 40 (Console)</h3>
+<button onclick="runLoopB()">Run (open Console to see output)</button>
+
+<!-- C. 40 down to 10, Multiples of 3 (Webpage) -->
+<h3>C: 40 down to 10, Multiples of 3 (Webpage)</h3>
+<button onclick="runLoopC()">Run</button>
+<div id="output-c"></div>
+
+<script>
+function runLoopA() {
+    let output = "";
+    for (let i = 0; i <= 30; i++) {
+        output += i + "<br>";
+    }
+    document.getElementById("output-a").innerHTML = output;
+}
+
+function runLoopB() {
+    for (let i = 0; i <= 40; i++) {
+        if (i % 2 === 0) {
+            console.log(i);
+        }
+    }
+    alert("Even numbers 0 to 40 printed to console. Press F12 to view.");
+}
+
+function runLoopC() {
+    let output = "";
+    for (let i = 40; i >= 10; i--) {
+        if (i % 3 === 0) {
+            output += i + "<br>";
+        }
+    }
+    document.getElementById("output-c").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
